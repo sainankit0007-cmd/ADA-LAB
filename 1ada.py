@@ -1,13 +1,9 @@
-from typing import List
-
-
-def search(nums: List[int], target: int) -> int:
+def search(nums, target):
     left = 0
     right = len(nums) - 1
 
-    # Binary search works on a sorted array
     while left <= right:
-        mid = left + (right - left) // 2
+        mid = (left + right) // 2
 
         if nums[mid] == target:
             return mid
@@ -19,15 +15,14 @@ def search(nums: List[int], target: int) -> int:
     return -1
 
 
-def myPow(x: float, n: int) -> float:
-    # Handle negative exponent
+def Pow(x, n):
     if n < 0:
         x = 1 / x
         n = -n
 
-    result = 1.0
+    result = 1
 
-    # Fast exponentiation: O(log n)
+    # Calculate power using repeated squaring
     while n > 0:
         if n % 2 == 1:
             result *= x
@@ -38,10 +33,5 @@ def myPow(x: float, n: int) -> float:
     return result
 
 
-# Example
-nums = [-1, 0, 3, 5, 9, 12]
-print(search(nums, 9))      # 4
-print(search(nums, 2))      # -1
-
-print(myPow(2.0, 10))      # 1024.0
-print(myPow(2.0, -2))      # 0.25
+print(search([1, 2, 3, 4, 5], 4))
+print(Pow(2, 5))
